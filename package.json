@@ -10,6 +10,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:dev": "drizzle-kit migrate --config=drizzle.dev.config.ts",
     "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:seed:admin": "bun run scripts/seed-admin.ts",
     "db:studio:dev": "drizzle-kit studio --config=drizzle.dev.config.ts",
     "db:studio": "drizzle-kit studio --config=drizzle.config.ts",
     "db:backup": "wrangler d1 export DB --remote --output=backup.sql",

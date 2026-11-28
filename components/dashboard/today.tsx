@@ -32,7 +32,7 @@ export function Today({ owing, unmatched, collected, expected }: Props) {
       <h2 id="today-heading" className="font-display text-[22px] font-medium tracking-tight">Today</h2>
       <div className="mt-3 grid gap-4 md:grid-cols-3">
         {cards.map((c) => (
-          <Card key={c.key} className={`panel-card today-card today-${c.tone}`}>
+          <Card key={c.key} className={`panel-card today-card today-${c.tone} flex h-full flex-col`}>
             <div className="flex items-start gap-3 p-5">
               <span className="today-icon"><c.icon className="size-6" /></span>
               <div className="min-w-0 flex-1">
@@ -41,7 +41,8 @@ export function Today({ owing, unmatched, collected, expected }: Props) {
                 {"sub" in c && <div className="mt-1 text-[13px] text-muted-foreground">{c.sub}</div>}
               </div>
             </div>
-            <div className="px-5 pb-5">
+            {/* mt-auto pushes the button to the bottom, so all three buttons line up whatever the text above is. */}
+            <div className="mt-auto px-5 pb-5">
               <Link href={c.href} className="today-button">{c.button}<ArrowRight className="size-5" /></Link>
             </div>
           </Card>

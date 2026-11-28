@@ -52,7 +52,7 @@ export function ShortcodeList({ items }: { items: ShortcodeCardData[] }) {
   }
 
   const btn = (key: string, id: string, label: string, icon: React.ReactNode, fn: () => Promise<ActionResult>, disabled = false) => (
-    <Button variant="outline" size="sm" className="h-9 justify-start gap-1.5 px-3 text-xs" disabled={pending || disabled} onClick={() => run(`${key}:${id}`, fn)}>
+    <Button variant="outline" size="sm" className="h-auto min-h-9 justify-start gap-1.5 whitespace-normal px-3 py-1.5 text-left text-xs leading-tight" disabled={pending || disabled} onClick={() => run(`${key}:${id}`, fn)}>
       {busyKey === `${key}:${id}` ? <Loader2 className="size-3.5 animate-spin" /> : icon}{label}
     </Button>
   );
@@ -92,15 +92,16 @@ export function ShortcodeList({ items }: { items: ShortcodeCardData[] }) {
               )}
             </div>
 
-            <div className="grid grid-cols-2 gap-2 border-t border-border px-4 py-4 sm:grid-cols-3 sm:px-5">
+            {/* auto-fit: the number of columns follows the card's real width, so labels never spill out of their button. */}
+            <div className="grid gap-2 border-t border-border px-4 py-4 sm:px-5 [grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))]">
               {btn("test", s.id, "Test keys", <KeyRound className="size-3.5" />, () => testShortcodeKeys(s.id), !s.hasKeys)}
               {btn("urls", s.id, s.urlsRegistered ? "Re-register URLs" : "Register URLs", <Link2 className="size-3.5" />, () => registerShortcodeUrls(s.id), !s.hasKeys)}
               {btn("pull", s.id, s.pullRegistered ? "Re-register Pull" : "Register Pull", <RefreshCcw className="size-3.5" />, () => registerShortcodePull(s.id), !s.hasKeys || !s.nominatedNumber)}
-              <Button variant="outline" size="sm" className="h-9 justify-start gap-1.5 px-3 text-xs" render={<Link href={`/shortcodes/${s.id}/edit`} />}><Pencil className="size-3.5" />Edit</Button>
-              <Button variant="outline" size="sm" className="h-9 justify-start gap-1.5 px-3 text-xs" disabled={pending} onClick={() => (s.active ? setToToggle(s) : run(`active:${s.id}`, () => setShortcodeActive(s.id, true)))}>
+              <Button variant="outline" size="sm" className="h-auto min-h-9 justify-start gap-1.5 whitespace-normal px-3 py-1.5 text-left text-xs leading-tight" render={<Link href={`/shortcodes/${s.id}/edit`} />}><Pencil className="size-3.5" />Edit</Button>
+              <Button variant="outline" size="sm" className="h-auto min-h-9 justify-start gap-1.5 whitespace-normal px-3 py-1.5 text-left text-xs leading-tight" disabled={pending} onClick={() => (s.active ? setToToggle(s) : run(`active:${s.id}`, () => setShortcodeActive(s.id, true)))}>
                 <Power className="size-3.5" />{s.active ? "Deactivate" : "Activate"}
               </Button>
-              <Button variant="outline" size="sm" className="h-9 justify-start gap-1.5 px-3 text-xs text-destructive hover:text-destructive" disabled={pending} onClick={() => setToDelete(s)}><Trash2 className="size-3.5" />Delete</Button>
+              <Button variant="outline" size="sm" className="h-auto min-h-9 justify-start gap-1.5 whitespace-normal px-3 py-1.5 text-left text-xs leading-tight text-destructive hover:text-destructive" disabled={pending} onClick={() => setToDelete(s)}><Trash2 className="size-3.5" />Delete</Button>
             </div>
           </Card>
         ))}

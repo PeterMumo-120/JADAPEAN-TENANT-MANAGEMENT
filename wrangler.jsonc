@@ -1,6 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"main": ".open-next/worker.js",
+	// worker.ts wraps the OpenNext worker and adds the `scheduled` (cron) handler. Run `opennextjs-cloudflare build` first.
+	"main": "worker.ts",
 	"name": "jadapean-tenant-management",
 	"compatibility_date": "2026-11-16",
 	"compatibility_flags": [

@@ -153,6 +153,23 @@ export async function ignorePayment(paymentId: string): Promise<ActionResult> {
   }
 }
 
+/** Undo an "Ignore": the payment goes back to the To do list so it can be assigned to a tenant. */
+export async function restorePayment(paymentId: string): Promise<ActionResult> {
+  const me = await getSession();
+  if (!me) return denied;
+  try {
+    const db = getDb();
+    const done = await db.update(payments).set({ status: "unmatched" }).where(and(eq(payments.id, paymentId), eq(payments.status, "ignored"))).returning({ id: payments.id });
+    if (!done.length) return { ok: false, message: "That payment isn’t ignored any more." };
+    await db.insert(auditLog).values({ adminId: me.adminId, action: "payment.restore", entity: "payment", entityId: paymentId });
+    refreshPages();
+    return { ok: true, message: "Moved back to the To do list." };
+  } catch (e) {
+    console.error("[payments] restore", e);
+    return { ok: false, message: "Something went wrong. Please try again." };
+  }
+}
+
 /**
  * Records rent received outside the automatic flow (typically a TILL payment, or cash) and applies it to the tenant's
  * oldest unpaid month first. If you enter the M-Pesa code and that payment already arrived, use Assign on the Payments page instead.
