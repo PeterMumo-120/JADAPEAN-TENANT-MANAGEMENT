@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { ChevronLeft } from "lucide-react";
 import { SIDEBAR_COOKIE, TEXT_COOKIE } from "@/lib/layout/sidebar-pref";
 
 type ShellState = {
@@ -34,10 +35,26 @@ export function ShellFrame({ initialCollapsed, initialLargeText, children }: { i
     });
   }, []);
 
+  // Ctrl/Cmd + B toggles the sidebar on large screens.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") { e.preventDefault(); toggle(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [toggle]);
+
   const value = useMemo(() => ({ collapsed, toggle, menuOpen, setMenuOpen, largeText, toggleLargeText }), [collapsed, toggle, menuOpen, largeText, toggleLargeText]);
   return (
     <Ctx.Provider value={value}>
-      <div className="app-shell min-h-screen" data-sidebar={collapsed ? "collapsed" : "open"}>{children}</div>
+      <div className="app-shell min-h-screen" data-sidebar={collapsed ? "collapsed" : "open"}>
+        {/* Sits on the sidebar edge (desktop only), so the top bar stays clean. */}
+        <button type="button" className="sidebar-handle" onClick={toggle} aria-expanded={!collapsed}
+          aria-label={collapsed ? "Expand menu" : "Collapse menu"} title={`${collapsed ? "Expand" : "Collapse"} menu (Ctrl+B)`}>
+          <ChevronLeft aria-hidden />
+        </button>
+        {children}
+      </div>
     </Ctx.Provider>
   );
 }

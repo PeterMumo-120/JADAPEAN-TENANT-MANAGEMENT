@@ -169,13 +169,29 @@
   .app-shell[data-sidebar="collapsed"] .sidebar { width: 76px; }
   .app-shell[data-sidebar="collapsed"] .main-area { margin-left: 76px; }
 }
-@media (prefers-reduced-motion: reduce) { .sidebar, .main-area { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sidebar, .main-area, .sidebar-handle, .sidebar-handle svg { transition: none; } }
+
+/* Collapse handle: a round button on the sidebar's right edge (lg and up). Lives outside .sidebar because that clips its content. */
+.sidebar-handle { display: none; }
+@media (min-width: 1024px) {
+  .sidebar-handle {
+    display: grid; place-items: center; position: fixed; top: 27px; left: calc(244px - 14px); z-index: 30;
+    width: 28px; height: 28px; border-radius: 999px;
+    background: #fff; color: var(--primary); border: 1px solid var(--border); box-shadow: 0 1px 3px rgb(20 35 29 / 0.12);
+    cursor: pointer; transition: left 0.2s ease, background-color 0.15s;
+  }
+  .sidebar-handle:hover { background: var(--accent); }
+  .sidebar-handle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .sidebar-handle svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+  .app-shell[data-sidebar="collapsed"] .sidebar-handle { left: calc(76px - 14px); }
+  .app-shell[data-sidebar="collapsed"] .sidebar-handle svg { transform: rotate(180deg); }
+}
 
 /* ---------- Easy reading: text size, touch targets, phone bottom bar ---------- */
-/* Text is a little larger than before by default, and "Bigger text" in the top bar scales everything up again. */
-:root { --ts: 1.0625; --text-xs: 0.8125rem; }
-html { font-size: 17px; }
-html[data-text="large"] { font-size: 20px; --ts: 1.25; }
+/* Standard text size by default; "Bigger text" in the top bar scales everything up. */
+:root { --ts: 1; }
+html { font-size: 16px; }
+html[data-text="large"] { font-size: 18px; --ts: 1.125; }
 body { line-height: 1.5; }
 
 /* Fixed-pixel text sizes used across the app follow the same scale. */

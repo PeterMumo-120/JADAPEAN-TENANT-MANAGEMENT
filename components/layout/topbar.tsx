@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { PanelLeftClose, PanelLeftOpen, Type } from "lucide-react";
+import { Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { initials } from "@/lib/format";
@@ -14,7 +14,7 @@ export function Topbar({ admin, counts, phoneLabel, monthLabel }: {
   admin: ShellAdmin; counts: ShellCounts; phoneLabel: string; monthLabel: string;
 }) {
   const pathname = usePathname();
-  const { collapsed, toggle, menuOpen, setMenuOpen, largeText, toggleLargeText } = useSidebar();
+  const { menuOpen, setMenuOpen, largeText, toggleLargeText } = useSidebar();
   const name = `${admin.firstName} ${admin.lastName}`;
 
   return (
@@ -27,10 +27,6 @@ export function Topbar({ admin, counts, phoneLabel, monthLabel }: {
             <SidebarContent admin={admin} counts={counts} phoneLabel={phoneLabel} onNavigate={() => setMenuOpen(false)} />
           </SheetContent>
         </Sheet>
-        <Button variant="ghost" className="hidden gap-2 lg:inline-flex" onClick={toggle} aria-expanded={!collapsed}>
-          {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
-          <span className="hidden xl:inline">{collapsed ? "Show menu" : "Hide menu"}</span>
-        </Button>
         <span className="truncate text-[15px] font-semibold">{sectionLabel(pathname)}</span>
         <span className="hidden rounded-md bg-accent px-2 py-1 text-xs font-medium text-primary sm:inline-flex">{monthLabel}</span>
       </div>
